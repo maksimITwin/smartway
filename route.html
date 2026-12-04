@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Навигация · SmartWay</title>
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__in">
+      <a class="brand" href="index.html" aria-label="SmartWay, на главную"><img src="assets/img/logo.svg" alt="" width="32" height="32">SmartWay</a>
+      <nav class="nav"><a href="index.html">Главная</a><a href="index.html#getting-there">Как добраться</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap nav-page">
+    <div class="nav-grid">
+
+      <!-- Карта -->
+      <section class="nav-map card" aria-label="Карта здания">
+        <div id="map"></div>
+        <ul class="legend" aria-label="Обозначения">
+          <li><i class="lg lg--start"></i>Вы здесь</li>
+          <li><i class="lg lg--end"></i>Цель</li>
+          <li><i class="lg lg--lift"></i>Лифт</li>
+          <li><i class="lg lg--stairs"></i>Лестница</li>
+          <li><i class="lg lg--route"></i>Маршрут</li>
+        </ul>
+      </section>
+
+      <!-- Панель -->
+      <section class="nav-panel" aria-label="Выбор маршрута">
+        <div class="card pad-lg">
+          <p class="eyebrow" id="venueType"></p>
+          <h1 class="h-page" id="venueTitle"></h1>
+          <p class="muted" id="venueMeta"></p>
+          <div class="chips" id="venueSwitch" aria-label="Другие объекты"></div>
+        </div>
+
+        <div class="card pad-lg">
+          <label class="label" for="fromSel">Где вы сейчас</label>
+          <div class="from-row">
+            <select id="fromSel" class="select"></select>
+            <button type="button" id="swapBtn" class="icon-btn" title="Поменять местами" aria-label="Поменять начало и цель местами"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg></span></button>
+          </div>
+
+          <div class="label-row">
+            <label class="label" for="search">Куда идёте</label>
+            <div class="seg" role="group" aria-label="Что выбирает нажатие на карту">
+              <button type="button" class="seg__b is-on" data-pick="to" aria-pressed="true">Цель</button>
+              <button type="button" class="seg__b" data-pick="from" aria-pressed="false">Старт</button>
+            </div>
+          </div>
+          <input id="search" class="input" type="search" placeholder="Поиск: кафе, зал, туалет…" autocomplete="off">
+          <div id="placeList" class="places" role="group" aria-label="Список мест"></div>
+          <p class="muted small">Нажатие на помещение на карте тоже выбирает его.</p>
+        </div>
+
+        <p id="hint" class="hint" role="status"></p>
+
+        <div id="options" class="card pad-lg opts" hidden></div>
+
+        <div id="result" class="card pad-lg" hidden>
+          <div class="result-head">
+            <h2 class="h-sec">Маршрут</h2>
+            <button type="button" id="shareBtn" class="btn btn--ghost btn--sm" disabled><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span> Скопировать ссылку</button>
+          </div>
+          <div class="stats" id="chips"></div>
+          <ol class="steps" id="steps"></ol>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/route-map.js"></script>
+  <script src="assets/js/route-page.js"></script>
+</body>
+</html>

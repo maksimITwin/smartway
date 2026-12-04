@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartWay: навигация внутри здания</title>
+  <meta name="description" content="SmartWay строит маршрут внутри выставки или торгового центра: по этажам, по лестнице или на лифте.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__in">
+      <a class="brand" href="index.html" aria-label="SmartWay, на главную"><img src="assets/img/logo.svg" alt="" width="32" height="32">SmartWay</a>
+      <nav class="nav"><a href="#venues">Объекты</a><a href="#getting-there">Как добраться</a><a href="#how">Как это работает</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="eyebrow">Навигация внутри здания</p>
+          <h1>Пришли на выставку? Найдём <em>путь до нужного зала</em></h1>
+          <p class="lead">Выберите, где вы находитесь и куда идёте. SmartWay покажет карту этажа, предложит подняться на лифте или по лестнице и отметит их на маршруте.</p>
+          <a class="btn btn--mint" href="#venues">Выбрать объект</a>
+        </div>
+        <div class="card hero__art" aria-hidden="true"><div id="heroMap"></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="venues">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Куда вы пришли?</h2>
+          <p class="muted">Выберите объект, и откроется карта с выбором маршрута.</p>
+        </div>
+        <div class="venues" id="venueList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="getting-there">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Как добраться до объекта</h2>
+          <p class="muted">Карта подъезда на Яндекс Картах. Построим маршрут от вас на машине, пешком или на общественном транспорте.</p>
+        </div>
+        <div class="chips" id="geoVenues" aria-label="Выбор объекта"></div>
+        <div class="geo" style="margin-top:16px">
+          <div class="card geo__map">
+            <div id="ymap"></div>
+            <div class="geo__fallback" id="geoFallback" hidden>
+              <h3 id="fbTitle">Карта Яндекса подключается</h3>
+              <p id="fbText"></p>
+              <p><a class="btn btn--mint" id="fbLink" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></p>
+            </div>
+          </div>
+          <aside class="card geo__side">
+            <h3 id="geoName"></h3>
+            <p class="muted" id="geoAddr"></p>
+            <div>
+              <div class="label">Как добираетесь</div>
+              <div class="modes" id="modes" role="group" aria-label="Способ передвижения">
+                <button type="button" class="chip is-on" data-mode="auto">На машине</button>
+                <button type="button" class="chip" data-mode="pedestrian">Пешком</button>
+                <button type="button" class="chip" data-mode="masstransit">Транспорт</button>
+              </div>
+            </div>
+            <button type="button" class="btn" id="routeBtn">Построить маршрут от меня</button>
+            <div class="route-info" id="routeInfo" hidden role="status"></div>
+            <a class="btn btn--ghost" id="insideLink" href="route.html">Я на месте: открыть навигацию внутри</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section__head"><h2>Как это работает</h2></div>
+        <div class="steps3">
+          <div class="card how"><h3>Выберите объект</h3><p>Выставка, торговый центр или другое здание. У каждого свои этажи и своя карта.</p></div>
+          <div class="card how"><h3>Скажите, куда идти</h3><p>Выберите место в списке или нажмите на помещение на карте. Старт можно поменять в любой момент.</p></div>
+          <div class="card how"><h3>Лестница или лифт</h3><p>Если цель на другом этаже, покажем оба варианта с временем. Лифт и лестница отмечены на карте и в шагах.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in"><span>© 2026 SmartWay</span><span>Работает локально, без сервера</span></div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/route-map.js"></script>
+  <script src="assets/js/yandex.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
